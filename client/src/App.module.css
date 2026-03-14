@@ -1,0 +1,725 @@
+/* ─── Layout ─── */
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.header {
+  text-align: center;
+  padding: 1.5rem 1rem 1rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 12vw, 6rem);
+  letter-spacing: 0.06em;
+  color: #fff;
+  line-height: 1;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: clamp(0.62rem, 2.2vw, 0.78rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.3rem;
+  padding: 0 0.5rem;
+}
+
+.connDot {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dim);
+  transition: background 0.3s;
+}
+
+.connDot[data-connected='true'] {
+  background: #2ecc71;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem 2rem;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ─── Card ─── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.centerCard {
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* ─── Typography ─── */
+.stepHint {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--dim);
+  text-align: center;
+}
+
+.label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* ─── Inputs ─── */
+.input {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+/* Prevent iOS zoom on focus (font-size >= 16px) */
+@media (max-width: 768px) {
+  .input {
+    font-size: 16px;
+  }
+  .argTextarea {
+    font-size: 16px !important;
+  }
+}
+
+.codeInput {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 1.3rem;
+  font-weight: 500;
+  font-family: 'Bebas Neue', sans-serif;
+  text-align: center;
+}
+
+/* ─── Buttons ─── */
+.btnPrimary {
+  background: var(--red);
+  color: #fff;
+  border: none;
+  padding: 0.9rem 1.5rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 6px;
+  width: 100%;
+  transition: background 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  min-height: 48px;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--red-dark);
+}
+
+.btnPrimary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btnPrimary:disabled {
+  background: var(--bg3);
+  color: var(--dim);
+  cursor: not-allowed;
+}
+
+.btnSecondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border2);
+  padding: 0.9rem 1.5rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 6px;
+  width: 100%;
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  min-height: 48px;
+}
+
+.btnSecondary:hover {
+  border-color: var(--muted);
+  background: var(--bg3);
+}
+
+.btnGhost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.8rem 1.5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 6px;
+  width: 100%;
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 48px;
+}
+
+.btnGhost:hover { border-color: var(--border2); color: var(--text); }
+
+.backBtn {
+  background: none;
+  border: none;
+  color: var(--dim);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  padding: 0.6rem 0;
+  align-self: center;
+  transition: color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.backBtn:hover { color: var(--muted); }
+
+.orDivider {
+  text-align: center;
+  color: var(--dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.errorMsg {
+  color: var(--red);
+  font-size: 0.8rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ─── Waiting ─── */
+.bigCode {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 14vw, 5rem);
+  letter-spacing: 0.35em;
+  color: var(--red);
+  text-align: center;
+  padding: 1.25rem 0.5rem;
+  background: var(--bg);
+  border: 1px dashed var(--red);
+  border-radius: 6px;
+  word-break: break-all;
+}
+
+.copyBtn {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  padding: 0.55rem 1.2rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 4px;
+  align-self: center;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+}
+
+.copyBtn:hover { color: var(--text); border-color: var(--muted); }
+
+.waitingRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: pulse 1.2s infinite;
+}
+
+/* ─── Arena ─── */
+.arena {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.arenaHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+  gap: 0.5rem;
+}
+
+.arenaTitle {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+.roomBadge {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  padding: 0.28rem 0.65rem;
+  border-radius: 4px;
+  font-size: clamp(0.62rem, 2vw, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-family: 'Bebas Neue', sans-serif;
+  white-space: nowrap;
+}
+
+/* ─── Fighters ─── */
+.fighters {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.vsDivider {
+  display: flex;
+  align-items: center;
+  padding-top: 2.5rem;
+}
+
+.vsText {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--border2);
+  letter-spacing: 0.2em;
+}
+
+/* Stack fighters vertically on mobile */
+@media (max-width: 600px) {
+  .fighters {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .vsDivider {
+    justify-content: center;
+    padding-top: 0;
+  }
+
+  .vsText {
+    font-size: 1.3rem !important;
+    color: var(--border2);
+  }
+}
+
+.fighterCard {
+  background: var(--bg2);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.myCard { border-color: rgba(255, 51, 51, 0.4); }
+.oppCard { border-color: rgba(51, 85, 255, 0.3); }
+
+.fighterHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.fighterName {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1rem, 4vw, 1.2rem);
+  letter-spacing: 0.06em;
+  color: #fff;
+  word-break: break-word;
+}
+
+.roleBadge {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.myBadge {
+  background: rgba(255, 51, 51, 0.15);
+  color: var(--red);
+  border: 1px solid rgba(255, 51, 51, 0.3);
+}
+
+.oppBadge {
+  background: rgba(51, 85, 255, 0.12);
+  color: #6688ff;
+  border: 1px solid rgba(51, 85, 255, 0.3);
+}
+
+.argTextarea {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  border-radius: 5px;
+  resize: vertical;
+  min-height: 110px;
+  width: 100%;
+  line-height: 1.65;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.argTextarea:focus { outline: none; border-color: var(--red); }
+
+.textareaFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.charCount { font-size: 0.7rem; color: var(--dim); }
+
+.lockBtn {
+  background: var(--red);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  min-height: 40px;
+}
+
+.lockBtn:hover:not(:disabled) { background: var(--red-dark); }
+.lockBtn:disabled { background: var(--bg3); color: var(--dim); cursor: not-allowed; }
+
+.submittedView {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.75rem;
+  min-height: 110px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hidden { color: var(--dim) !important; font-style: italic; }
+
+.submittedBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #2ecc71;
+}
+
+.greenDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  background: #2ecc71;
+  border-radius: 50%;
+}
+
+.oppWaiting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dim);
+  font-size: 0.85rem;
+  min-height: 110px;
+  justify-content: center;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+/* ─── Judging ─── */
+.judgingBox {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+.judgingSmall {
+  font-size: 0.68rem;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ─── Verdict ─── */
+.verdictPage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.winnerBanner {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.crownLabel {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.winnerName {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  line-height: 1;
+  word-break: break-word;
+}
+
+.oneLiner {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-style: italic;
+  font-size: clamp(0.8rem, 3vw, 0.9rem);
+  line-height: 1.6;
+  padding: 0 0.5rem;
+}
+
+.scoreBars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+@media (max-width: 380px) {
+  .scoreBars { grid-template-columns: 1fr; }
+}
+
+.scoreBarWrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.scoreBarTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.scoreBarName {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(0.9rem, 4vw, 1.1rem);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+.scoreBarName[data-winner='true'] { color: var(--gold); }
+.scoreBarPct { font-size: 0.78rem; color: var(--dim); white-space: nowrap; }
+
+.scoreBarTrack {
+  height: 5px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.scoreBarFill {
+  height: 100%;
+  border-radius: 3px;
+  width: var(--score);
+  animation: scoreGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fillRed { background: var(--red); }
+.fillBlue { background: var(--blue); }
+
+.scoreBarNote { font-size: 0.7rem; color: var(--dim); line-height: 1.4; }
+
+.ruling {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1rem;
+}
+
+.rulingLabel {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--dim);
+  margin-bottom: 0.65rem;
+}
+
+.rulingText {
+  font-size: clamp(0.85rem, 3vw, 0.95rem);
+  line-height: 1.8;
+  color: #ccc;
+}
+
+.verdictActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ─── Disconnected ─── */
+.disconnectIcon { font-size: 2.2rem; text-align: center; }
+.disconnectTitle {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.5rem, 6vw, 1.8rem);
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: #fff;
+}
+.disconnectSub { text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+/* ─── Animations ─── */
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes scoreGrow { from { width: 0%; } }
+
+/* ─── iOS safe areas ─── */
+@supports (padding: max(0px)) {
+  .main {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ─── Tiny phones ─── */
+@media (max-width: 360px) {
+  .header { padding: 1rem 0.75rem 0.75rem; }
+  .main { padding: 1rem 0.75rem 1.5rem; }
+  .card { padding: 1.25rem 0.9rem; }
+}
+
+/* ─── Landscape phones ─── */
+@media (max-height: 480px) and (orientation: landscape) {
+  .header { padding: 0.5rem 1rem; }
+  .logo { font-size: 1.8rem; }
+  .tagline { display: none; }
+  .main { padding-top: 0.75rem; }
+  .argTextarea { min-height: 70px; }
+  .oppWaiting { min-height: 70px; }
+  .submittedView { min-height: 70px; }
+}
