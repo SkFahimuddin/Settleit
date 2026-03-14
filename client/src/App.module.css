@@ -62,6 +62,227 @@
   box-sizing: border-box;
 }
 
+/* ─── LOADING SCREEN ─── */
+.loadingScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.loadingExit {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+/* Ambient red radial glow */
+.loadingGlow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 60%, rgba(255, 51, 51, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* CRT scanlines */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.12) 2px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.loadingContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Logo block */
+.loadingLogoWrap {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  justify-content: center;
+  animation: logoReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes logoReveal {
+  from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.loadingLogoLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 51, 51, 0.5), transparent);
+  animation: lineExpand 0.8s 0.2s ease forwards;
+  transform-origin: center;
+  opacity: 0;
+}
+
+@keyframes lineExpand {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+
+.loadingLogo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 16vw, 7rem);
+  letter-spacing: 0.06em;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 0 60px rgba(255, 51, 51, 0.3);
+  white-space: nowrap;
+}
+
+.loadingLogo span {
+  color: var(--red);
+}
+
+.loadingTagline {
+  color: var(--dim);
+  font-size: clamp(0.6rem, 2vw, 0.72rem);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-align: center;
+  animation: fadeIn 0.6s 0.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Status bar */
+.loadingStatusWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  animation: fadeIn 0.5s 0.6s ease forwards;
+  opacity: 0;
+}
+
+.loadingBar {
+  width: 100%;
+  height: 2px;
+  background: var(--border2);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.loadingBarFill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 1px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loadingBarFill[data-phase='0'] {
+  width: 30%;
+  animation: barPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes barPulse {
+  0%   { width: 15%; }
+  50%  { width: 45%; }
+  100% { width: 15%; }
+}
+
+.loadingBarFill[data-phase='1'] {
+  width: 80%;
+  animation: none;
+}
+
+.loadingBarFill[data-phase='2'] {
+  width: 100%;
+  background: #2ecc71;
+  animation: none;
+}
+
+.loadingStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.loadingDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+.loadingDotGreen {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  background: #2ecc71;
+  border-radius: 50%;
+}
+
+/* Decorative VS badge */
+.loadingVsBadge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  letter-spacing: 0.3em;
+  color: var(--border);
+  line-height: 1;
+  user-select: none;
+  animation: vsBadgeReveal 0.8s 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  text-shadow: 0 0 80px rgba(255, 51, 51, 0.08);
+}
+
+@keyframes vsBadgeReveal {
+  from { opacity: 0; transform: scale(0.7); letter-spacing: 0.8em; }
+  to   { opacity: 1; transform: scale(1); letter-spacing: 0.3em; }
+}
+
+.loadingFooter {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  animation: fadeIn 0.5s 1s ease forwards;
+  opacity: 0;
+}
+
 /* ─── Card ─── */
 .card {
   background: var(--bg2);
@@ -122,7 +343,6 @@
   border-color: var(--red);
 }
 
-/* Prevent iOS zoom on focus (font-size >= 16px) */
 @media (max-width: 768px) {
   .input {
     font-size: 16px;
@@ -359,7 +579,6 @@
   letter-spacing: 0.2em;
 }
 
-/* Stack fighters vertically on mobile */
 @media (max-width: 600px) {
   .fighters {
     grid-template-columns: 1fr;
@@ -722,4 +941,5 @@
   .argTextarea { min-height: 70px; }
   .oppWaiting { min-height: 70px; }
   .submittedView { min-height: 70px; }
+  .loadingVsBadge { font-size: 3rem; }
 }
