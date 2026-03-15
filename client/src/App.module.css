@@ -14,6 +14,16 @@
   position: relative;
 }
 
+.footer {
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--dim);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-family: 'DM Sans', sans-serif;
+}
 .logo {
   font-family: 'Bebas Neue', sans-serif;
   font-size: clamp(2.8rem, 12vw, 6rem);
